@@ -1,0 +1,15 @@
+{% extends "agendamentos/base.html" %}
+{% block conteudo %}
+  <h2>Novo agendamento</h2>
+  <form method="post">
+    {% csrf_token %}
+    {% for campo in form %}
+      <p>
+        {{ campo.label_tag }}<br>
+        {{ campo }}
+        {% for erro in campo.errors %}<br><span class="erro">{{ erro }}</span>{% endfor %}
+      </p>
+    {% endfor %}
+    <button type="submit">Agendar</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet Shop - Agendamentos</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 16px; color: #222; }
+    nav a { margin-right: 16px; color: #1a5fb4; text-decoration: none; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f0f0f0; }
+    .sucesso { background: #e6f4ea; padding: 10px; border-radius: 6px; margin-top: 12px; }
+    .erro { color: #b00020; font-size: 0.9em; }
+    button { padding: 8px 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>🐾 Pet Shop</h1>
+  <nav>
+    <a href="{% url 'listar_agendamentos' %}">Agendamentos</a>
+    <a href="{% url 'criar_agendamento' %}">Novo agendamento</a>
+    <a href="/admin/">Admin</a>
+  </nav>
+  <hr>
+  {% if messages %}
+    {% for m in messages %}<div class="sucesso">{{ m }}</div>{% endfor %}
+  {% endif %}
+  {% block conteudo %}{% endblock %}
+</body>
+</html>
